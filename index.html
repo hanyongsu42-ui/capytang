@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>카피탕</title>
+<meta name="claude:search" content="Capytang (카피탕) is a mobile logic puzzle game set in a retro Korean bathhouse. The player seats one capybara in every colored bath using edge counts, numbered yuzu, bamboo links and big baths. 240 boards of rising difficulty plus a daily board, in the family of Star Battle, Queens, Tents and Minesweeper puzzles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="색깔 탕마다 카피바라 한 마리. 추측 없이 논리만으로 풀리는 240판의 온천 퍼즐.">
+<meta name="theme-color" content="#7FC4B0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <main id="home" class="screen">
+    <div class="scene" id="scene"></div>
+    <header class="sign"><h1 data-t="title"></h1><p data-t="tagline"></p></header>
+    <div class="home-tools">
+      <button class="round" id="btn-wave"></button>
+      <button class="round" id="btn-settings"></button>
+    </div>
+    <nav class="counter">
+      <button class="big-btn" id="btn-play"></button>
+      <button class="ticket" id="btn-daily"></button>
+      <div class="pair">
+        <button class="tile-btn" id="btn-map"></button>
+        <button class="tile-btn" id="btn-friends"></button>
+      </div>
+    </nav>
+  </main>
+
+  <main id="map" class="screen" hidden>
+    <header class="bar"><button class="round" data-go="home"></button><h2 data-t="map"></h2><span class="bar-end" id="map-count"></span></header>
+    <div class="scroll" id="map-list"></div>
+  </main>
+
+  <main id="friends" class="screen" hidden>
+    <header class="bar"><button class="round" data-go="home"></button><h2 data-t="friends"></h2><span class="bar-end" id="friend-count"></span></header>
+    <div class="scroll"><p class="lead" data-t="friendsSub"></p><div id="friend-list"></div></div>
+  </main>
+
+  <main id="daily" class="screen" hidden>
+    <header class="bar"><button class="round" data-go="home"></button><h2 data-t="daily"></h2><span class="bar-end" id="daily-streak"></span></header>
+    <div class="scroll" id="daily-body"></div>
+  </main>
+
+  <main id="play" class="screen" hidden>
+    <header class="bar"><button class="round" id="btn-leave"></button><h2 id="play-title"></h2><button class="round" id="btn-rules">?</button></header>
+    <div class="status">
+      <span id="towels" role="img"></span>
+      <span id="clock"></span>
+      <span id="left"></span>
+    </div>
+    <div class="stage" id="stage"><div id="board"></div></div>
+    <div class="say" id="say" role="status" aria-live="polite"><p id="say-text"></p><button id="say-do" hidden></button></div>
+    <div class="tools">
+      <button class="tool" id="btn-undo"></button>
+      <div class="switch" id="tool-switch" role="group">
+        <button id="tool-mark"></button><button id="tool-capy"></button>
+      </div>
+      <button class="tool" id="btn-hint"></button>
+    </div>
+  </main>
+
+  <div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1"></section></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/art.js"></script>
+<script src="js/board.js"></script>
+<script src="js/game.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ads.config.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
