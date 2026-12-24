@@ -1,0 +1,115 @@
+(function (g) {
+  'use strict';
+  var KO = {
+    title: '카피탕', tagline: '색깔 탕마다 카피바라 한 마리',
+    go: '{n}번 판 들어가기', resume: '{n}번 판 이어서', allDone: '모든 탕 완주! 다시 즐기기',
+    map: '온천 지도', friends: '친구들', settings: '설정', daily: '오늘의 탕', dailyDone: '오늘 완료', dailyGo: '들어가기',
+    streak: '{n}일 연속', streak0: '오늘부터 1일',
+    stageNo: '{n}번 판', hot: '뜨끈한 판', left: '{a}/{b}마리',
+    toolMark: '거품 표시', toolCapy: '카피 입장', undo: '되돌리기', hint: '힌트',
+    howMark: '한 번 누르면 거품 표시, 두 번 톡톡 누르면 입장', howCapy: '칸을 누르면 바로 입장해요',
+    close: '닫기', ok: '알겠어요', back: '뒤로', next: '다음 판', again: '다시 하기', toMap: '지도 보기', home: '처음으로', apply: '그대로 하기', share: '결과 공유', copied: '결과를 복사했어요', copyFail: '복사하지 못했어요',
+    winTitles: ['아이고 시원하다!', '몸이 노곤노곤', '물 온도 딱 좋아요', '피로가 싹 풀려요', '오늘 탕 잘 골랐다'],
+    winTime: '{t} 만에 완성', best: '최고 기록', perfect: '한 번도 안 틀렸어요', newFriend: '새 친구 {n}!', gotHint: '힌트 +{n}',
+    loseTitle: '수건이 다 젖었어요', loseBody: '틀린 칸에 세 번 들어갔어요. 이 판을 다시 하거나, 수건 한 장을 받아 이어서 할 수 있어요.',
+    loseBody2: '이번에는 처음부터 다시 해 볼까요? 푸는 길은 언제나 있어요.',
+    revive: '광고 보고 수건 1장 받기', reviveFree: '수건 1장 받고 이어서', revived: '수건 한 장 받았어요. 이어서 해 볼까요?',
+    hintEmpty: '힌트가 다 떨어졌어요', hintEmptyBody: '짧은 광고를 보면 힌트 2개를 드려요. 5판마다, 그리고 오늘의 탕을 깨도 하나씩 생겨요.', hintEmptyBodyFree: '힌트 2개를 채워 드려요. 5판마다, 그리고 오늘의 탕을 깨도 하나씩 생겨요.', hintAd: '광고 보고 힌트 2개', hintFree: '힌트 2개 받기',
+    adClosed: '광고를 끝까지 보면 받을 수 있어요', adNone: '지금은 광고를 불러올 수 없어요. 조금 뒤에 다시 해 주세요', adFree: '광고가 없어서 그냥 드려요',
+    quiet: '광고 30분 쉬기', quietSub: '짧은 광고 하나를 보면 30분 동안 판 사이 광고가 없어요', quietOn: '판 사이 광고 쉬는 중, {n}분 남음',
+    wrongNear: '바로 옆에 친구가 있어요. 대각선으로도 닿으면 안 돼요.', wrongFull: '{u}: 이미 다 찼어요.', wrongPlain: '여기는 아니에요. 힌트를 보면 이유를 알 수 있어요.',
+    lockedCell: '여기는 이미 자리가 없는 칸이에요', rockCell: '바위 위에는 못 들어가요', yuzuCell: '유자가 떠 있는 칸에는 못 들어가요',
+    set_sfx: '효과음', set_wave: '물소리', set_vibe: '진동', set_auto: '못 들어가는 칸 자동 표시', set_pattern: '탕 이름 글자 보이기 (색 구분 도움)', set_timer: '판에서 시간 보이기', set_lang: '언어',
+    reset: '처음부터 다시', resetAsk: '깬 판, 친구들, 출석 기록이 모두 지워져요. 되돌릴 수 없어요.', resetYes: '모두 지우기', cancel: '그만두기', privacy: '광고 개인정보 설정', policy: '개인정보와 글꼴',
+    policyBody: '카피탕은 회원 가입이 없고, 이름이나 연락처를 묻지 않아요. 깬 판과 설정은 이 기기에 저장되고, 개발자에게 보내지 않아요.', policyAds: '앱에 광고가 켜져 있으면 구글 AdMob이 광고를 보여 주려고 광고 ID, 기기 정보, 대략적인 위치(IP 주소)를 처리해요. 기기 설정에서 광고 ID를 지울 수 있어요.', policyFont: '글꼴: Jua, Gowun Dodum (SIL Open Font License 1.1)', rules: '규칙 보기', version: '카피탕 {v}. 진행 상황은 이 기기에만 저장돼요.',
+    noSave: '이 브라우저에서는 저장이 막혀 있어요. 창을 닫으면 진행 상황이 사라져요.', recovered: '저장 파일 하나가 깨져서 예비 저장으로 되살렸어요.',
+    friendsSub: '10판마다 새 친구가 와요. 고른 친구가 탕에 들어가요.', friendLockStage: '{n}번 판', friendLockStreak: '{n}일 연속', friendPick: '{n}, 같이 가요',
+    chapters: ['동네 목욕탕', '유자 띄운 탕', '김 서린 탕', '대나무 노천탕', '가족탕', '유자 대나무탕', '계곡 바위탕', '달빛 노천탕', '큰손님탕', '산꼭대기탕', '구름 위 온천', '전설의 온천'],
+    chapterRange: '{a}~{b}번', chapterLocked: '{n}번 판을 깨면 열려요',
+    dailySub: '매일 새 판 하나. 월요일이 가장 쉽고 일요일이 가장 어려워요.', dailyPast: '지난 7일의 판도 할 수 있어요. 채우면 연속 출석이 이어져요.', dailyPastAsk: '{d} 판을 열까요?', dailyPastAd: '광고 보고 열기', dailyPastFree: '열기', week: ['월', '화', '수', '목', '금', '토', '일'], month: '{y}년 {m}월',
+    sharePlay: '카피탕 오늘의 탕 {d}',
+    ruleTitle: '카피탕 규칙',
+    r_bath: ['한 탕에 한 마리', '같은 색 탕마다 카피바라가 딱 한 마리 들어가요.'],
+    r_gap: ['서로 붙지 않기', '카피바라는 넓은 자리를 좋아해요. 옆칸도, 대각선도 비워 두세요.'],
+    r_line: ['가장자리 숫자', '그 줄에 들어가는 카피바라 수예요. 0이면 아무도 없어요.'],
+    r_rock: ['바위', '바위 위에는 아무도 못 들어가요.'],
+    r_yuzu: ['유자', '숫자는 유자를 둘러싼 여덟 칸에 있는 카피바라 수예요. 유자 칸에는 못 들어가요.'],
+    r_steam: ['김 서린 숫자', '김에 가려진 줄은 몇 마리인지 알 수 없어요. 다른 단서로 풀어 보세요.'],
+    r_bamboo: ['대나무', '대나무로 이어진 두 칸 중 딱 한 칸에만 들어가요.'],
+    r_big: ['큰 탕', "'×2' 표가 붙은 탕에는 두 마리가 들어가요. 둘도 서로 붙지 않아요."],
+    undoNote: '되돌리기는 거품 표시만 지워요. 이미 들어간 카피바라는 그대로 남아요.',
+    newClue: '새로운 단서',
+    t1: '색깔이 같은 칸이 한 탕이에요. 반짝이는 칸을 두 번 톡톡 눌러 들여보내세요.', t2: '좋아요! 둘레와 다 찬 줄은 거품이 알아서 막아 줘요. 다음 자리도 찾아보세요.', t3: '자리가 아닌 것 같은 칸은 한 번 눌러 거품을 띄워 두세요. 쓸면 여러 칸도 돼요.',
+    u_bath: '{c}', u_row: '위에서 {n}번째 줄', u_col: '왼쪽에서 {n}번째 줄', u_yuzu: '유자 {n}', u_bamboo: '대나무', and: '{a}, {b}',
+    h_wrong: '거품을 띄운 칸 중에 카피바라 자리가 있어요. 반짝이는 칸을 다시 보세요.',
+    h_touch: '카피바라 둘레 여덟 칸에는 아무도 못 들어가요.', h_full: '{u}: 이미 다 찼어요. 남은 칸은 비워 두세요.', h_only: '{u}: 남은 칸이 필요한 만큼만 있어요. 모두 들어가요.',
+    h_cover: '{u}: 어느 칸에 들어가도 반짝이는 칸과 붙어요. 그 칸은 비워 두세요.', h_packP: '{u}: 서로 붙지 않게 앉히려면 반짝이는 칸은 꼭 필요해요.', h_packB: '{u}: 어떻게 앉혀도 반짝이는 칸에는 자리가 없어요.',
+    h_subsetB: '{a}에 들어갈 친구가 {b}의 몫을 다 채워요. {b}의 다른 칸은 비워 두세요.', h_subsetP: '{a}의 몫을 빼면 {b}에 남은 칸이 딱 맞아요. 모두 들어가요.',
+    h_overlap: '{a}: 겹치는 칸에 적어도 {b}의 몫만큼 들어가야 해요. 그래서 자리가 정해져요.',
+    h_group: '반짝이는 줄과 탕을 묶어서 세어 보세요. 마릿수가 딱 맞아서 나머지 칸은 비어요.', h_whatif: '반짝이는 칸에 들어가면 {u}에 자리가 모자라요. 비워 두세요.', h_none: '지금 표시만으로는 더 알 수 있는 게 없어요.',
+    cell: '{r}행 {c}열, {b}', cellRock: '{r}행 {c}열, 바위', cellYuzu: '{r}행 {c}열, 유자 {n}', sCapy: '카피바라', sMark: '거품', sEmpty: '빈칸', two: '×2', board: '퍼즐판. 방향키로 움직이고, 스페이스로 거품, 엔터로 입장'
+  };
+  var EN = {
+    title: 'Capytang', tagline: 'One capybara in every bath',
+    go: 'Play board {n}', resume: 'Resume board {n}', allDone: 'All baths done! Play again',
+    map: 'Bath map', friends: 'Friends', settings: 'Settings', daily: "Today's bath", dailyDone: 'Done today', dailyGo: 'Play',
+    streak: '{n}-day streak', streak0: 'Start a streak',
+    stageNo: 'Board {n}', hot: 'Extra hot', left: '{a}/{b} in',
+    toolMark: 'Foam', toolCapy: 'Capybara', undo: 'Undo', hint: 'Hint',
+    howMark: 'Tap once for foam, double-tap to let one in', howCapy: 'Tap a square to let one in',
+    close: 'Close', ok: 'Got it', back: 'Back', next: 'Next board', again: 'Start over', toMap: 'Bath map', home: 'Home', apply: 'Do it for me', share: 'Share result', copied: 'Result copied', copyFail: 'Could not copy',
+    winTitles: ['Ahh, that hits the spot!', 'So warm, so sleepy', 'Just the right heat', 'All worries washed off', 'Good pick of bath'],
+    winTime: 'Solved in {t}', best: 'New best', perfect: 'Not a single slip', newFriend: 'New friend: {n}!', gotHint: 'Hints +{n}',
+    loseTitle: 'All towels are soaked', loseBody: 'Three wrong squares. Start this board over, or take one more towel and carry on.',
+    loseBody2: 'Shall we start this one over? There is always a way to solve it.',
+    revive: 'Watch an ad for 1 towel', reviveFree: 'Take 1 towel and carry on', revived: 'One fresh towel. Shall we carry on?',
+    hintEmpty: 'You are out of hints', hintEmptyBody: 'A short ad gives you 2 hints. You also earn one every 5 boards and for each daily bath.', hintEmptyBodyFree: 'Here are 2 more. You also earn one every 5 boards and for each daily bath.', hintAd: 'Watch an ad for 2 hints', hintFree: 'Take 2 hints',
+    adClosed: 'Watch to the end to get the reward', adNone: 'No ad is available right now. Try again in a little while', adFree: 'No ad right now, so it is on the house',
+    quiet: 'No ads for 30 minutes', quietSub: 'Watch one short ad and skip the ads between boards for 30 minutes', quietOn: 'No ads between boards, {n} min left',
+    wrongNear: 'Too close to a friend. Diagonals count too.', wrongFull: '{u}: already full.', wrongPlain: 'Not here. A hint will show you why.',
+    lockedCell: 'There is no room in this square', rockCell: 'Nobody sits on a rock', yuzuCell: 'A yuzu is floating here',
+    set_sfx: 'Sound effects', set_wave: 'Water sounds', set_vibe: 'Vibration', set_auto: 'Foam up impossible squares', set_pattern: 'Letters on baths (color help)', set_timer: 'Show the clock', set_lang: 'Language',
+    reset: 'Erase progress', resetAsk: 'Your boards, friends and streak will be erased. This cannot be undone.', resetYes: 'Erase everything', cancel: 'Keep it', privacy: 'Ad privacy choices', policy: 'Privacy and fonts',
+    policyBody: 'Capytang has no accounts and never asks for your name or contact details. Cleared boards and settings are stored on this device and are never sent to the developer.', policyAds: 'If ads are on in the app, Google AdMob processes your advertising ID, device information and approximate location (IP address) to show them. You can delete the advertising ID in your device settings.', policyFont: 'Fonts: Jua, Gowun Dodum (SIL Open Font License 1.1)', rules: 'Rules', version: 'Capytang {v}. Progress is stored on this device only.',
+    noSave: 'This browser blocks saving. Progress will be lost when you close it.', recovered: 'One save file was damaged, so the backup was restored.',
+    friendsSub: 'A new friend arrives every 10 boards. The one you pick takes the bath.', friendLockStage: 'Board {n}', friendLockStreak: '{n}-day streak', friendPick: '{n} joins you',
+    chapters: ['Corner Bathhouse', 'Yuzu Bath', 'Steamy Room', 'Bamboo Terrace', 'Family Bath', 'Yuzu and Bamboo', 'Rocky Valley', 'Moonlit Bath', 'Full House', 'Summit Spring', 'Above the Clouds', 'Legendary Spring'],
+    chapterRange: '{a} to {b}', chapterLocked: 'Opens after board {n}',
+    dailySub: 'One new board a day. Mondays are easiest, Sundays are hardest.', dailyPast: 'You can also play the last 7 days. Filling a gap repairs your streak.', dailyPastAsk: 'Open the board for {d}?', dailyPastAd: 'Watch an ad to open', dailyPastFree: 'Open', week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], month: '{y}-{m}',
+    sharePlay: 'Capytang daily bath {d}',
+    ruleTitle: 'How to play',
+    r_bath: ['One per bath', 'Every bath of one color holds exactly one capybara.'],
+    r_gap: ['No touching', 'Capybaras like their space. Keep the squares beside them and diagonal to them empty.'],
+    r_line: ['Numbers on the edge', 'How many capybaras sit in that line. 0 means nobody.'],
+    r_rock: ['Rocks', 'Nobody can sit on a rock.'],
+    r_yuzu: ['Yuzu', 'The number counts capybaras in the eight squares around the yuzu. Nobody sits on the yuzu.'],
+    r_steam: ['Steamed-up numbers', 'You cannot see the count for a steamy line. Work it out from the other clues.'],
+    r_bamboo: ['Bamboo', 'Of two squares joined by bamboo, exactly one holds a capybara.'],
+    r_big: ['Big baths', "A bath tagged '×2' holds two capybaras. They do not touch either."],
+    undoNote: 'Undo only clears foam marks. A capybara already in its bath stays put.',
+    newClue: 'New clue',
+    t1: 'Squares of one color are one bath. Double-tap the glowing square to let a capybara in.', t2: 'Nice! Foam fills the squares around it and any full line. Find the next spot.', t3: 'Tap a square once to foam it when nobody fits there. Swipe to foam several.',
+    u_bath: 'The {c}', u_row: 'Row {n}', u_col: 'Column {n}', u_yuzu: 'Yuzu {n}', u_bamboo: 'The bamboo', and: '{a}, {b}',
+    h_wrong: 'One of your foamed squares is a capybara spot. Look at the glowing square again.',
+    h_touch: 'Nobody can sit in the eight squares around a capybara.', h_full: '{u}: already full. Leave the rest empty.', h_only: '{u}: only just enough squares left. All of them are taken.',
+    h_cover: '{u}: every seat there touches the glowing square. Leave it empty.', h_packP: '{u}: to fit without touching, the glowing square is needed.', h_packB: '{u}: however you seat them, the glowing square is empty.',
+    h_subsetB: '{a} uses up everything in {b}. Leave the other squares of {b} empty.', h_subsetP: 'Take away {a}, and {b} has just enough squares left. All of them are taken.',
+    h_overlap: '{a}: the shared squares must hold at least as many as {b} needs. That settles both.',
+    h_group: 'Count the glowing lines and baths together. They match exactly, so the other squares stay empty.', h_whatif: 'If one sits on the glowing square, there is no room left for {u}. Leave it empty.', h_none: 'Nothing more follows from what is on the board.',
+    cell: 'Row {r}, column {c}, {b}', cellRock: 'Row {r}, column {c}, rock', cellYuzu: 'Row {r}, column {c}, yuzu {n}', sCapy: 'capybara', sMark: 'foam', sEmpty: 'empty', two: '×2', board: 'Puzzle board. Arrow keys move, Space foams, Enter lets one in'
+  };
+  var cur = KO, code = 'ko';
+  function t(k, v) {
+    var s = cur[k];
+    if (s === undefined) return k;
+    if (typeof s !== 'string') return s;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, x) { return v[x] === undefined ? m : v[x]; }) : s;
+  }
+  g.I18n = {
+    t: t, code: function () { return code; }, KO: KO, EN: EN,
+    set: function (want) {
+      code = want || (/^ko\b/i.test((g.navigator && g.navigator.language) || 'ko') ? 'ko' : 'en');
+      cur = code === 'ko' ? KO : EN;
+    }
+  };
+})(typeof self !== 'undefined' ? self : this);
