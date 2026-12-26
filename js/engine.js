@@ -1,22 +1,22 @@
 /*
- * 카피탕 논리 엔진 — 브라우저(힌트)와 Node(생성·검증)가 같은 파일을 쓴다.
+ * 몽글탕 논리 엔진 — 브라우저(힌트)와 Node(생성·검증)가 같은 파일을 쓴다.
  *
  * 스테이지 형식
  *   n    한 변의 칸 수
  *   z    n*n 글자. 'a'~ = 탕, '#' = 바위
- *   big  카피바라가 두 마리 들어가는 큰 탕의 글자들
- *   r,c  줄마다 카피바라 수. -1 = 김에 가려진 숫자
- *   y    [[칸, 수], …] 유자: 둘레 8칸의 카피바라 수. 유자 칸에는 못 들어간다
+ *   big  몽글이가 둘 들어가는 큰 탕의 글자들
+ *   r,c  줄마다 몽글이 수. -1 = 김에 가려진 숫자
+ *   y    [[칸, 수], …] 유자: 둘레 8칸의 몽글이 수. 유자 칸에는 못 들어간다
  *   b    [[칸, 칸], …] 대나무: 이어진 두 칸 중 정확히 한 칸에만 들어간다
  *   s    정답 칸 목록(오름차순)
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.CapyEngine = factory();
+  else root.MongleEngine = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var UNKNOWN = 0, CAPY = 1, BLOCK = 2;
+  var UNKNOWN = 0, SEAT = 1, BLOCK = 2;
 
   // 풀이 기술: tier는 스테이지 허용 한도, w는 난이도 점수
   var TECH = {
@@ -104,7 +104,7 @@
     var open = [], placed = 0;
     for (var i = 0; i < u.cells.length; i++) {
       var s = st[u.cells[i]];
-      if (s === CAPY) placed++;
+      if (s === SEAT) placed++;
       else if (s === UNKNOWN) open.push(u.cells[i]);
     }
     return { open: open, rem: u.need - placed };
@@ -136,7 +136,7 @@
     maxTier = maxTier || 5;
     var U = p.units, i, j, k, c, S = [];
 
-    for (i = 0; i < p.N; i++) if (st[i] === CAPY) {
+    for (i = 0; i < p.N; i++) if (st[i] === SEAT) {
       var tb = p.nbr[i].filter(function (q) { return st[q] === UNKNOWN; });
       if (tb.length) return step('touch', [], tb, [], [i]);
     }
@@ -293,7 +293,7 @@
 
   function apply(st, s) {
     var i;
-    for (i = 0; i < s.place.length; i++) st[s.place[i]] = CAPY;
+    for (i = 0; i < s.place.length; i++) st[s.place[i]] = SEAT;
     for (i = 0; i < s.block.length; i++) if (st[s.block[i]] === UNKNOWN) st[s.block[i]] = BLOCK;
   }
 
@@ -316,9 +316,9 @@
   }
 
   function isComplete(p, st) {
-    for (var i = 0; i < p.N; i++) if (st[i] === CAPY && p.nbr[i].some(function (q) { return st[q] === CAPY; })) return false;
+    for (var i = 0; i < p.N; i++) if (st[i] === SEAT && p.nbr[i].some(function (q) { return st[q] === SEAT; })) return false;
     return p.units.every(function (u) {
-      var k = 0; u.cells.forEach(function (c) { if (st[c] === CAPY) k++; });
+      var k = 0; u.cells.forEach(function (c) { if (st[c] === SEAT) k++; });
       return k === u.need;
     });
   }
@@ -356,11 +356,11 @@
     return { count: found, first: first };
 
     function put(st, c) {
-      if (st[c] === CAPY) return true;
+      if (st[c] === SEAT) return true;
       if (st[c] !== UNKNOWN) return false;
-      st[c] = CAPY;
+      st[c] = SEAT;
       for (var i = 0; i < p.nbr[c].length; i++) {
-        if (st[p.nbr[c][i]] === CAPY) return false;
+        if (st[p.nbr[c][i]] === SEAT) return false;
         st[p.nbr[c][i]] = BLOCK;
       }
       return true;
@@ -368,7 +368,7 @@
   }
 
   return {
-    UNKNOWN: UNKNOWN, CAPY: CAPY, BLOCK: BLOCK, TECH: TECH,
+    UNKNOWN: UNKNOWN, SEAT: SEAT, BLOCK: BLOCK, TECH: TECH,
     build: build, freshState: freshState, status: status, nextStep: nextStep, apply: apply,
     solve: solve, countSolutions: countSolutions, isComplete: isComplete, neighbors: neighbors
   };

@@ -1,7 +1,8 @@
 /*
  * 광고 브리지. 게임은 Ads.afterClear()와 Ads.reward()만 부른다.
  *   native  앱 안에서 AdMob 플러그인이 있고 광고 ID가 채워져 있을 때
- *   mock    웹에서 ?ads=mock 으로 열었을 때. 광고 자리와 빈도만 확인하는 화면이며 광고 요청은 없다
+ *   mock    웹에서 ?ads=mock 으로 열었거나 설정의 '광고 자리 미리보기'를 켰을 때.
+ *           광고 자리와 빈도만 확인하는 화면이며 광고 요청은 없다
  *   none    그 밖의 모든 경우
  */
 (function (g, factory) {
@@ -9,8 +10,8 @@
   else g.Ads = factory(g);
 })(typeof self !== 'undefined' ? self : this, function (g) {
   'use strict';
-  var cfg = g.CAPY_ADS, rules = cfg.rules;
-  var now = function () { return g.CAPY_NOW ? g.CAPY_NOW() : Date.now(); };
+  var cfg = g.MT_ADS, rules = cfg.rules;
+  var now = function () { return g.MT_NOW ? g.MT_NOW() : Date.now(); };
   var S = null, save = function () {};       // 저장되는 광고 상태
   var provider = 'none', plugin = null, showing = false;
   var loaded = { interstitial: false, rewarded: false };
@@ -29,6 +30,9 @@
     } else if (g.location && /[?&]ads=mock\b/.test(g.location.search)) provider = 'mock';
     return Promise.resolve();
   }
+
+  /* 웹에서만: 광고 자리 미리보기를 켜고 끈다 */
+  function preview(on) { if (!isNative()) provider = on || /[?&]ads=mock\b/.test((g.location || {}).search || '') ? 'mock' : 'none'; }
 
   // 동의(UMP) 확인 → 초기화 → 미리 불러오기
   function startNative() {
@@ -120,12 +124,13 @@
     });
   }
 
-  /* 보상형. 돌려주는 값: 'earned' 보상 지급, 'free' 광고 없이 지급, 'closed' 중간에 닫음, 'none' 지금은 줄 수 없음 */
-  function reward() {
+  /* 보상형. 돌려주는 값: 'earned' 보상 지급, 'free' 광고 없이 지급, 'closed' 중간에 닫음, 'none' 지금은 줄 수 없음.
+   * limited: 같은 것을 상점에서 팔고 있으면 true. 광고가 없는 동안에도 하루 몫까지만 그냥 준다 */
+  function reward(limited) {
     return show('rewarded').then(function (r) {
       if (r === 'shown') { S.lastReward = now(); save(); return 'earned'; }
       if (r === 'closed') return 'closed';
-      if (provider === 'none') return 'free';
+      if (provider === 'none' && !limited) return 'free';
       var d = new Date(now()), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       if (S.freeDay !== day) { S.freeDay = day; S.freeUsed = 0; }
       if (S.freeUsed >= rules.freePerDay) return 'none';
@@ -137,7 +142,7 @@
   function quietLeft() { return Math.max(0, Math.ceil((S.quietUntil - now()) / 60000)); }
 
   return {
-    init: init, afterClear: afterClear, reward: reward, gate: gate, quiet: quiet, quietLeft: quietLeft,
+    init: init, preview: preview, afterClear: afterClear, reward: reward, gate: gate, quiet: quiet, quietLeft: quietLeft,
     active: function () { return provider !== 'none'; }, provider: function () { return provider; }, busy: function () { return showing; },
     privacyOptions: function () { return provider === 'native' ? plugin.showPrivacyOptionsForm() : Promise.resolve(); }
   };
