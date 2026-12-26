@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>카피탕</title>
-<meta name="claude:search" content="Capytang (카피탕) is a mobile logic puzzle game set in a retro Korean bathhouse. The player seats one capybara in every colored bath using edge counts, numbered yuzu, bamboo links and big baths. 240 boards of rising difficulty plus a daily board, in the family of Star Battle, Queens, Tents and Minesweeper puzzles.">
+<title>몽글탕</title>
+<meta name="claude:search" content="몽글탕 (English title: Wisp Springs) is a mobile logic puzzle game set in a hot spring at dawn. The player seats one steam wisp in every colored bath using edge counts, numbered yuzu, bamboo links and big baths. 240 boards of rising difficulty plus a daily board, in the family of Star Battle, Queens, Tents and Minesweeper puzzles.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="색깔 탕마다 카피바라 한 마리. 추측 없이 논리만으로 풀리는 240판의 온천 퍼즐.">
-<meta name="theme-color" content="#7FC4B0">
+<meta name="description" content="색깔 탕마다 김 요정 하나. 추측 없이 논리만으로 풀리는 240판의 온천 퍼즐.">
+<meta name="theme-color" content="#357A90">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -17,16 +17,15 @@
   <main id="home" class="screen">
     <div class="scene" id="scene"></div>
     <header class="sign"><h1 data-t="title"></h1><p data-t="tagline"></p></header>
-    <div class="home-tools">
-      <button class="round" id="btn-wave"></button>
-      <button class="round" id="btn-settings"></button>
-    </div>
     <nav class="counter">
       <button class="big-btn" id="btn-play"></button>
       <button class="ticket" id="btn-daily"></button>
-      <div class="pair">
-        <button class="tile-btn" id="btn-map"></button>
-        <button class="tile-btn" id="btn-friends"></button>
+      <div class="dock">
+        <button id="btn-map"></button>
+        <button id="btn-friends"></button>
+        <button id="btn-shop"></button>
+        <button id="btn-wave"></button>
+        <button id="btn-settings"></button>
       </div>
     </nav>
   </main>
@@ -46,21 +45,32 @@
     <div class="scroll" id="daily-body"></div>
   </main>
 
+  <main id="shop" class="screen" hidden>
+    <header class="bar"><button class="round" data-go="home"></button><h2 data-t="shop"></h2><span class="bar-end"></span></header>
+    <div class="scroll" id="shop-body"></div>
+  </main>
+
   <main id="play" class="screen" hidden>
-    <header class="bar"><button class="round" id="btn-leave"></button><h2 id="play-title"></h2><button class="round" id="btn-rules">?</button></header>
+    <header class="bar"><button class="round" id="btn-leave"></button><h2 id="play-title"></h2><button class="round" id="btn-rules"></button></header>
     <div class="status">
       <span id="towels" role="img"></span>
       <span id="clock"></span>
       <span id="left"></span>
     </div>
     <div class="stage" id="stage"><div id="board"></div></div>
-    <div class="say" id="say" role="status" aria-live="polite"><p id="say-text"></p><button id="say-do" hidden></button></div>
+    <div class="say" id="say" role="status" aria-live="polite"><span class="peek" id="say-face" aria-hidden="true"></span><p id="say-text"></p><button id="say-do" hidden></button></div>
+    <div class="items" id="items" role="group">
+      <button class="chip" id="btn-hint" data-item="hint"></button>
+      <button class="chip" data-item="soap"></button>
+      <button class="chip" data-item="invite"></button>
+      <button class="chip" data-item="fan"></button>
+      <button class="chip" data-item="towel"></button>
+    </div>
     <div class="tools">
       <button class="tool" id="btn-undo"></button>
       <div class="switch" id="tool-switch" role="group">
-        <button id="tool-mark"></button><button id="tool-capy"></button>
+        <button id="tool-mark"></button><button id="tool-seat"></button>
       </div>
-      <button class="tool" id="btn-hint"></button>
     </div>
   </main>
 
@@ -77,6 +87,8 @@
 <script src="js/store.js"></script>
 <script src="js/ads.config.js"></script>
 <script src="js/ads.js"></script>
+<script src="js/shop.config.js"></script>
+<script src="js/shop.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
